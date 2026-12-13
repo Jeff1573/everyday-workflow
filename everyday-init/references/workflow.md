@@ -65,3 +65,12 @@
 ## why · 追溯设计原因
 
 只读追踪引入与修改该行为的提交、关联讨论和决策文档。给简短证据定位，分开作者原意、当前行为和推测。没有记录就说未知，不编造动机。
+
+## 致谢与方法来源
+
+| 作者与原始项目 | 本项目参考的方法 |
+| --- | --- |
+| [Matt Pocock](https://github.com/mattpocock) · [Skills](https://github.com/mattpocock/skills) | `grill-with-docs`、`to-tickets`、`implement`、`tdd`、`code-review`、`improve-codebase-architecture` |
+| [Lauren Tan（poteto）](https://github.com/poteto) · [pstack](https://github.com/cursor/plugins/tree/main/pstack) | `bro`、`reframe`、`architect`、`why`、`interrogate` |
+
+Everyday Workflow 独立整理了中文说明、跨工具初始化和任务分流，并补充决策、演示、项目体检和进度交接。上表列出方法来源，具体行为以本项目的简化指南为准。

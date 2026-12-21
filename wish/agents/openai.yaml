@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wish · 需求增强"
+  short_description: "把初步想法和参考图整理为可复制的需求草案，先确认再行动"
+  default_prompt: "用 $wish 帮我完善想法，先给我确认草案。"

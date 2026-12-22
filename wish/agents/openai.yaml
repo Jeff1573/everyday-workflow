@@ -1,4 +1,4 @@
 interface:
-  display_name: "Wish 2.1 · 需求增强"
-  short_description: "按需调研，选择简图、对照表或短文字讲清建议，等整版确认"
-  default_prompt: "用 $wish 完善我的想法，按需调研，用适合当前屏幕的方式讲清方案，先给我确认草案。"
+  display_name: "Wish 2.2 · 需求增强"
+  short_description: "主动核实关键事实，图文对比方案，有缺口先补证"
+  default_prompt: "用 $wish 完善我的想法，主动核实并图文对比方案，关键问题未查清时先列缺口。"

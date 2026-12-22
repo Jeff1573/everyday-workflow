@@ -27,10 +27,11 @@ for tool, entry in [(".claude","CLAUDE.md"),(".codex","AGENTS.md")]:
             sys.exit("Invalid managed block")
         before, tail = old.split(begin)
         block, after = tail.split(end)
-        block = block.split("## 单一调度规则")[0].replace("Workflow 2.3","Workflow 3.0")
+        block = block.replace("给可复制的草案，请用户确认整版并停下","关键事实核实后才给待确认草案")
+        block = block.split("## 单一调度规则")[0].replace("Workflow 2.3","Workflow 3.1").replace("Workflow 3.0","Workflow 3.1").replace("Wish 2.1","Wish 2.2")
     else:
         before, after = old+"\n", "\n"
-        block = f"\n# Everyday Workflow 3.0\n开发前读取 ~/{tool}/everyday/workflow.md、principles.md 和 risk-levels.md，页面另读 ui-design.md。初步想法读取 wish 并等待整版确认，完成后读取 done。\n"
+        block = f"\n# Everyday Workflow 3.1\n开发前读取 ~/{tool}/everyday/workflow.md、principles.md 和 risk-levels.md，页面另读 ui-design.md。初步想法读取 wish，完成后读取 done。\n"
     changes[target] = (before+begin+block.rstrip()+"\n## 单一调度规则"+route+end+after).encode()
     for src in ref.glob("*.md"):
         changes[root/"everyday"/src.name] = src.read_bytes()

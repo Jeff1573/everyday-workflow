@@ -1,10 +1,10 @@
-# Everyday Workflow 2.2
+# Everyday Workflow 2.3
 
-给 Claude Code 和 Codex 的个人项目工作流。[Wish 2.0](wish/SKILL.md) 对简单想法直接起草，对复杂想法先做只读调研、比较复用和自建方案，再给待确认草案，明确任务按影响选择步骤，[Done 2.0](done/SKILL.md) 在交付时说明使用方法、附上实测证据。无需另装第三方技能。
+给 Claude Code 和 Codex 的个人项目工作流。[Wish 2.1](wish/SKILL.md) 对简单想法直接起草，对复杂想法先做只读调研、比较复用和自建方案，用流程图、简表或短文字给出待确认草案。明确任务按影响选择步骤，[Done 2.0](done/SKILL.md) 在交付时说明使用方法、附上实测证据。无需另装第三方技能。
 
 ## 在目标项目里对助手说
 
-> 请从 https://github.com/Jeff1573/everyday-workflow 安装 Everyday 2.2 到当前项目，仅个人本地生效。先查看完整仓库里的 everyday-init/SKILL.md 和安装脚本，预检后再安装。保留我的规则和进度，遇到冲突先停止。不要改全局设置或提交。
+> 请从 https://github.com/Jeff1573/everyday-workflow 安装 Everyday 2.3 到当前项目，仅个人本地生效。先查看完整仓库里的 everyday-init/SKILL.md 和安装脚本，预检后再安装。保留我的规则和进度，遇到冲突先停止。不要改全局设置或提交。
 
 也可把完整发布仓库放在项目外，在发布目录运行以下命令。需要 Python 3.10+ 和 Git。把路径换成目标项目根目录。
 
@@ -19,7 +19,7 @@ python everyday-init/scripts/install.py "/path/to/project"
 
 | 你说 | 预期行为 |
 | --- | --- |
-| 我想做个能提醒我给植物浇水的小工具，帮我完善想法 | Wish 提交待确认草案，等明确确认 |
+| 我想做个能提醒我给植物浇水的小工具，帮我完善想法 | Wish 用一句建议和必要的示意说明体验，等整版确认 |
 | 把保存按钮文字改成保存草稿 | 确认不改变实际行为后按 L1 检查显示 |
 | 一次改多行数据，允许覆盖已有内容 | 至少 L3，确认写入边界和验收条件 |
 | 汇总本次开发 | Done 三行说明变化、怎么用、验证，界面有实图，后端有实测样例 |

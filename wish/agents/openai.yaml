@@ -1,4 +1,4 @@
 interface:
-  display_name: "Wish 2.0 · 需求增强"
-  short_description: "按需调研和比较方案，生成可验收的需求草案，等用户确认整版"
-  default_prompt: "用 $wish 完善我的想法，按需调研并比较方案，先给我确认草案。"
+  display_name: "Wish 2.1 · 需求增强"
+  short_description: "按需调研，选择简图、对照表或短文字讲清建议，等整版确认"
+  default_prompt: "用 $wish 完善我的想法，按需调研，用适合当前屏幕的方式讲清方案，先给我确认草案。"

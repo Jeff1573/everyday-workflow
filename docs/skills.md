@@ -2,7 +2,7 @@
 
 | 目录 | 何时使用 |
 | --- | --- |
-| [wish](../wish/SKILL.md) | 完善初步想法，先确认整版 |
+| [wish](../wish/SKILL.md) | Wish 2.1 按内容选图或文字，先确认整版，无需绘图插件 |
 | [idea-to-spec](../idea-to-spec/SKILL.md) | 方向确认后解决剩余歧义 |
 | [done](../done/SKILL.md) | Done 2.0 交付汇总及演示，复用已有浏览器或测试工具，无需独立 demo 技能 |
 | [everyday-init](../everyday-init/SKILL.md) | 初始化、检查、升级与卸载，需要完整发布目录 |

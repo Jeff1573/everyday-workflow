@@ -4,7 +4,7 @@
 | --- | --- |
 | [wish](../wish/SKILL.md) | 完善初步想法，先确认整版 |
 | [idea-to-spec](../idea-to-spec/SKILL.md) | 方向确认后解决剩余歧义 |
-| [done](../done/SKILL.md) | 功能收尾或手动汇总 |
+| [done](../done/SKILL.md) | Done 2.0 交付汇总及演示，复用已有浏览器或测试工具，无需独立 demo 技能 |
 | [everyday-init](../everyday-init/SKILL.md) | 初始化、检查、升级与卸载，需要完整发布目录 |
 
 单独分享 Wish 或 Done 时只需复制对应技能文件夹。个人全局安装可将选定文件夹放在 ~/.claude/skills/ 或 ~/.agents/skills/，已有同名文件请先比较，勿覆盖。重启会话后可手动输入 /wish、/done 或 $wish、$done。单独安装不包含完整调度入口。默认项目安装不改全局目录。

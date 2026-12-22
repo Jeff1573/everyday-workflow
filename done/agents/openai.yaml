@@ -1,4 +1,4 @@
 interface:
-  display_name: "Done · 功能收尾"
-  short_description: "用业务语言简述本次功能的变化、价值、验证方法与遗留风险"
-  default_prompt: "用 $done 汇总本次功能，用大白话说明结果、验证和风险。"
+  display_name: "Done 2.0 · 三行交付"
+  short_description: "三行讲清变化、用法和验证，界面附实图，后端给实测输入输出"
+  default_prompt: "用 $done 简短汇报成果和操作方法，有界面时附真实运行截图。"

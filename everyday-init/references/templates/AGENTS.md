@@ -1,3 +1,4 @@
-# Everyday Workflow 2.1
+# Everyday Workflow 2.2
 若本文件为 AGENTS.override.md，先读取同级 AGENTS.md 的团队要求。读取 .everyday/workflow.md 和 .everyday/project.md，按需读取同目录的原则、分级和界面规则。
 初步想法或完善需求优先读取 .agents/skills/wish/SKILL.md 并执行，复杂需求先按 Wish 2.0 做只读调研，再给草案并等整版确认，不提前实施。明确任务直接分级。每次功能或修复完成并尝试验证后，最终答复前读取 .agents/skills/done/SKILL.md 按其汇报一次。
+Done 2.0 内含演示。默认只写「变化、怎么用、验证」三行，正文不超过 100 字，图片与链接另列。保留失败、风险与未测范围，尊重用户和项目的特定格式。界面改动用安全样例在真实运行页面走通关键操作，主动获取并附上结果截图；纯后端给脱敏实测输入输出。复用可信证据，无法截图说明原因及复验步骤，不伪造、不泄露敏感信息。

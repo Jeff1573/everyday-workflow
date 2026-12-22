@@ -1,4 +1,4 @@
-"""Everyday 2.3 local installer. Python 3.10+, no network or external packages."""
+"""Everyday 3.0 local installer. Python 3.10+, no network or external packages."""
 import argparse
 import hashlib
 import json
@@ -34,8 +34,8 @@ def layout(entry):
     for name in ("workflow", "risk-levels", "principles", "ui-design"):
         result[f".everyday/{name}.md"] = REF / f"{name}.md"
     for tool in (".agents", ".claude"):
-        for skill in ("wish", "done", "idea-to-spec"):
-            for f in (["SKILL.md"] if skill == "idea-to-spec" else
+        for skill in ('wish', 'done', 'idea-to-spec', 'bro', 'page-design', 'domain-modeling', 'codebase-design', 'grilling', 'session-distill', 'weekly-report', 'architect', 'implement', 'improve-codebase-architecture', 'reframe', 'tdd', 'to-tickets', 'why'):
+            for f in (["SKILL.md"] if skill not in ("wish", "done") else
                       ["SKILL.md", "agents/openai.yaml"]):
                 result[f"{tool}/skills/{skill}/{f}"] = SOURCE / skill / f
     return result

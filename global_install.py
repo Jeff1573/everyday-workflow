@@ -1,0 +1,69 @@
+"""Install Everyday for both clients, retaining existing extensions."""
+import argparse
+from pathlib import Path
+from datetime import datetime
+import sys
+
+base = Path(__file__).resolve().parent
+sys.path.insert(0, str(base / "everyday-init/scripts"))
+from install import layout, check_path
+
+args = argparse.ArgumentParser()
+args.add_argument("--apply", action="store_true")
+args.add_argument("--replace-core", action="store_true")
+opt = args.parse_args()
+home = Path.home().resolve()
+backup = home / ".local/share/everyday/backups" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+changes = {}
+begin, end = ["<!-- EVERYDAY-WORKFLOW-" + x + " -->" for x in ("BEGIN", "END")]
+ref = base / "everyday-init/references"
+route = (ref / "workflow.md").read_text("utf8").split("## 单一调度规则")[1].split("## wish")[0]
+for tool, entry in [(".claude","CLAUDE.md"),(".codex","AGENTS.md")]:
+    root = home / tool
+    target = root / entry
+    old = target.read_text("utf8") if target.exists() else ""
+    if begin in old or end in old:
+        if old.count(begin)!=1 or old.count(end)!=1 or old.index(begin)>old.index(end):
+            sys.exit("Invalid managed block")
+        before, tail = old.split(begin)
+        block, after = tail.split(end)
+        block = block.split("## 单一调度规则")[0].replace("Workflow 2.3","Workflow 3.0")
+    else:
+        before, after = old+"\n", "\n"
+        block = f"\n# Everyday Workflow 3.0\n开发前读取 ~/{tool}/everyday/workflow.md、principles.md 和 risk-levels.md，页面另读 ui-design.md。初步想法读取 wish 并等待整版确认，完成后读取 done。\n"
+    changes[target] = (before+begin+block.rstrip()+"\n## 单一调度规则"+route+end+after).encode()
+    for src in ref.glob("*.md"):
+        changes[root/"everyday"/src.name] = src.read_bytes()
+
+for name, src in layout("AGENTS.md").items():
+    if "/skills/" not in name:
+        continue
+    dest = home/name
+    if src.parent.name not in ("wish","done","idea-to-spec","agents") and dest.parent.exists():
+        continue
+    changes[dest] = src.read_bytes()
+for tool in (".agents",".claude"):
+    for src in (base/"everyday-init").rglob("*"):
+        if src.suffix in (".py",".md"):
+            changes[home/tool/"skills"/src.relative_to(base)] = src.read_bytes()
+pending = {}
+for path, data in changes.items():
+    check_path(home, path.relative_to(home))
+    if path.exists():
+        if path.read_bytes().replace(b"\r\n",b"\n")==data.replace(b"\r\n",b"\n"):
+            continue
+        if "skills" in path.parts and not opt.replace_core:
+            sys.exit(f"Review existing core before --replace-core: {path}")
+    pending[path] = data
+print(len(pending), "changes", backup)
+if opt.apply and pending:
+    check_path(home, backup.relative_to(home))
+    backup.mkdir(parents=True)
+    for path in pending:
+        if path.exists():
+            copy = backup/path.relative_to(home)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.write_bytes(path.read_bytes())
+    for path, data in pending.items():
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(data)

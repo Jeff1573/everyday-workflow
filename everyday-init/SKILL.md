@@ -3,7 +3,7 @@ name: everyday-init
 description: 仅在明确要求安装、检查、升级或卸载 Everyday 时使用。支持 Claude Code 与 Codex 的个人项目配置。
 ---
 
-# Everyday 3.2 初始化
+# Everyday 3.3 初始化
 
 确认目标根目录、工具和操作。仅检查时不写入。查看团队入口、已有说明和交接路径，避免读取敏感内容。不要把此发布仓库当作目标项目。
 

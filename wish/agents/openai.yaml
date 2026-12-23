@@ -1,4 +1,4 @@
 interface:
-  display_name: "Wish 2.2 · 需求增强"
-  short_description: "主动核实关键事实，图文对比方案，有缺口先补证"
-  default_prompt: "用 $wish 完善我的想法，主动核实并图文对比方案，关键问题未查清时先列缺口。"
+  display_name: "Wish 3.0 · 需求增强"
+  short_description: "保留原始诉求，先展示完整建议和使用效果，再等整版确认"
+  default_prompt: "用 $wish 完善我的想法，主动核实并图文展示推荐方案，关键问题未查清时先列缺口。"

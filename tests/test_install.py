@@ -27,7 +27,7 @@ class Install(unittest.TestCase):
         self.install("--check")
         self.assertFalse((self.root / ".everyday").exists())
         self.install()
-        for skill in ("done", "wish", "idea-to-spec"):
+        for skill in ("done", "wish", "idea-to-spec", "page-design"):
             for tool in (".agents", ".claude"):
                 self.assertTrue((self.root / tool / "skills" / skill / "SKILL.md").exists())
         self.assertEqual(self.git("status", "--porcelain"), b"")
@@ -42,6 +42,14 @@ class Install(unittest.TestCase):
         self.assertEqual(personal.read_bytes(), b"Keep my custom rule")
         self.install()
         self.assertEqual(personal.read_bytes(), b"Keep my custom rule")
+
+    def test_preview_integration(self):
+        self.install()
+        expected = (INSTALL.parents[2] / "page-design/SKILL.md").read_bytes()
+        for folder in (".agents", ".claude"):
+            self.assertEqual((self.root / folder / "skills/page-design/SKILL.md").read_bytes(), expected)
+        for entry in ("AGENTS.md", "CLAUDE.local.md", ".everyday/workflow.md", ".everyday/ui-design.md"):
+            self.assertIn("Page Design 2.0", (self.root / entry).read_text("utf8"))
 
     def test_team(self):
         for name in ("AGENTS.md", "CLAUDE.md"):

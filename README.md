@@ -1,4 +1,4 @@
-# Everyday Workflow 3.3
+# Everyday Workflow 3.4
 
 给 Claude Code 和 Codex 的个人项目工作流。[Wish 3.0](wish/SKILL.md) 对简单想法直接起草，对复杂想法先做只读调研、比较复用和自建方案，用流程图、简表或短文字给出待确认草案。明确任务按影响选择步骤，[Done 2.1](done/SKILL.md) 在交付时说明使用方法、附上实测证据。无需另装第三方技能。
 
@@ -6,13 +6,15 @@ Wish 3.0 静默核实，保留每个原始痛点。先在正文用自然短句�
 
 [Bro 2.0](bro/SKILL.md) 可单独分享。手动 /bro、$bro 或说人话只读 bro 指南，改写上一条，跳过交付模板。首句给结论，最多三点，默认百字以内，保留关键风险和证据来源。Done 自动收尾只报一次，首句讲用户收益，定制字段各用短句，不重复背景。
 
+[Page Design 2.0](page-design/SKILL.md) 可单独分享。用模拟数据制作交互预览，打开真实截图自审，修正后复测。
+
 ## 完整版
 全局运行 python global_install.py 预检，加 --apply 安装。已有扩展保留，核心技能如有差异需核对后加 --replace-core。备份在用户目录 .local/share/everyday/backups。项目安装可单独使用。
 [调度规则](everyday-init/references/workflow.md) 保证每阶段单一主导。扩展是本仓库的轻量指南，默认手动或由主流程读取。第三方 Stark 和 UI UX Pro Max 仅在已有安装时参考，不捆绑外部代码。旧版强制所有页面改动先预览的个人规则需自行核对。
 
 ## 在目标项目里对助手说
 
-> 请从 https://github.com/Jeff1573/everyday-workflow 安装 Everyday 3.3 到当前项目，仅个人本地生效。先查看完整仓库里的 everyday-init/SKILL.md 和安装脚本，预检后再安装。保留我的规则和进度，遇到冲突先停止。不要改全局设置或提交。
+> 请从 https://github.com/Jeff1573/everyday-workflow 安装 Everyday 3.4 到当前项目，仅个人本地生效。先查看完整仓库里的 everyday-init/SKILL.md 和安装脚本，预检后再安装。保留我的规则和进度，遇到冲突先停止。不要改全局设置或提交。
 
 也可把完整发布仓库放在项目外，在发布目录运行以下命令。需要 Python 3.10+ 和 Git。把路径换成目标项目根目录。
 

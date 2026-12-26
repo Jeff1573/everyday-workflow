@@ -44,7 +44,8 @@ class GlobalPreview(unittest.TestCase):
             self.assertTrue(text.endswith("personal footer\n"))
             self.assertIn("Workflow " + (ROOT / "VERSION").read_text().strip().rsplit(".", 1)[0], text)
             for client, entry in ((".claude", ".claude/CLAUDE.md"), (".agents", ".codex/AGENTS.md")):
-                self.assertIn("Page Design 2.0", (home / entry).read_text("utf8"))
+                self.assertIn("Page Design 3.0", (home / entry).read_text("utf8"))
+                self.assertEqual((home / client / "skills/page-design/check.py").read_bytes(), (ROOT / "page-design/check.py").read_bytes())
                 self.assertEqual((home / client / "skills/page-design/SKILL.md").read_bytes(),
                                  (ROOT / "page-design/SKILL.md").read_bytes())
             self.assertIn("0 changes", install().stdout)

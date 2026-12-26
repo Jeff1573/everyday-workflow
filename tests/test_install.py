@@ -47,9 +47,10 @@ class Install(unittest.TestCase):
         self.install()
         expected = (INSTALL.parents[2] / "page-design/SKILL.md").read_bytes()
         for folder in (".agents", ".claude"):
+            self.assertEqual((self.root / folder / "skills/page-design/check.py").read_bytes(), (INSTALL.parents[2] / "page-design/check.py").read_bytes())
             self.assertEqual((self.root / folder / "skills/page-design/SKILL.md").read_bytes(), expected)
         for entry in ("AGENTS.md", "CLAUDE.local.md", ".everyday/workflow.md", ".everyday/ui-design.md"):
-            self.assertIn("Page Design 2.0", (self.root / entry).read_text("utf8"))
+            self.assertIn("Page Design 3.0", (self.root / entry).read_text("utf8"))
 
     def test_team(self):
         for name in ("AGENTS.md", "CLAUDE.md"):

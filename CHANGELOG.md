@@ -1,3 +1,7 @@
+# 3.7.0
+
+Page Design 3.2: task-first reviews, source comparison and optional private project rules.
+
 # 3.6.0
 
 Page Design 3.1 adds cross-page interaction reviews and an independent coverage checker.

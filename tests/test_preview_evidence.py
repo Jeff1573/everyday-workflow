@@ -71,7 +71,7 @@ class PreviewEvidence(unittest.TestCase):
     def test_routes_in_sync(self):
         ref = ROOT / "everyday-init/references"
         lines = (ref / "workflow.md").read_text("utf8").splitlines()
-        section = next(i for i, text in enumerate(lines) if text.startswith("- Page Design 3.0"))
+        section = next(i for i, text in enumerate(lines) if text.startswith("- Page Design 3.1"))
         route = "\n".join(lines[section:section+2])
         for path in [ref / "ui-design.md", ref / "templates/AGENTS.md",
                      ref / "templates/CLAUDE.local.md"]:

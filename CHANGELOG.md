@@ -1,3 +1,7 @@
+# 3.6.0
+
+Page Design 3.1 adds cross-page interaction reviews and an independent coverage checker.
+
 # 3.5.0
 
 Page Design 3.0 独立技能。新增产品判断、成熟交互对标、按任务调度、预览证据检查和正式还原验收。个人安装保留项目规则。

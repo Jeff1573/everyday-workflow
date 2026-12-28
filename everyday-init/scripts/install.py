@@ -1,4 +1,4 @@
-"""Everyday 3.5 local installer. Python 3.10+, no network or external packages."""
+"""Everyday 3.6 local installer. Python 3.10+, no network or external packages."""
 import argparse
 import hashlib
 import json
@@ -39,6 +39,7 @@ def layout(entry):
                       ["SKILL.md", "agents/openai.yaml"]):
                 result[f"{tool}/skills/{skill}/{f}"] = SOURCE / skill / f
         result[f"{tool}/skills/page-design/check.py"] = SOURCE / "page-design/check.py"
+        result[f"{tool}/skills/page-design/cross.py"] = SOURCE / "page-design/cross.py"
     return result
 
 

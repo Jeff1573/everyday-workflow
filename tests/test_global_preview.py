@@ -49,7 +49,7 @@ class GlobalPreview(unittest.TestCase):
                 self.assertEqual((home / client / "skills/page-design/SKILL.md").read_bytes(),
                                  (ROOT / "page-design/SKILL.md").read_bytes())
                 self.assertIn("center.py publish", (home / entry).read_text("utf8"))
-                for file in ["SKILL.md","scripts/center.py","references/center.html","references/lessons.html"]:
+                for file in ["SKILL.md","scripts/center.py","references/center.html","references/lessons.html","references/director.js"]:
                     self.assertEqual((home/client/"skills/understand"/file).read_bytes(),
                                      (ROOT/"understand"/file).read_bytes())
             self.assertIn("0 changes", install().stdout)

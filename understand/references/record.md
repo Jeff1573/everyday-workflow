@@ -1,4 +1,4 @@
-# Understand 3.0 · 本地存储
+# Understand 4.0 · 本地存储
 
 Python 3.10+，无第三方依赖。把整个 understand 目录复制到客户端技能目录即可独立使用，自动触发还需要宿主工作流明确授权。默认从当前目录推断项目，可用 --project 指定根目录。Git worktree 共用 Git 公共目录标识，独立克隆分开，无 Git 按目录分开。
 

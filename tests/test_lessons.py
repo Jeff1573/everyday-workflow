@@ -33,3 +33,12 @@ class Teaching(unittest.TestCase):
         old={k:v for k,v in item.items() if k!="animations"}
         validate_lesson(old)
         self.assertEqual(len(topics([dict(id="new",lesson=item),dict(id="old",lesson=old)],{})[0]["versions"]),2)
+
+    def test_director_focus_and_auto(self):
+        track=dict(kind="auto",labels=["start","end"],focus=1,
+                   frames=[["read","idle","0","0"],["count","ok","1","2"]])
+        item=dict(key="totals",name="totals",cases=[["a"]*5,["b"]*5],animations=[track,track])
+        validate_lesson(item)
+        for value in (-1,2,True,"0"):
+            with self.assertRaises(ValueError):
+                validate_lesson(dict(item,animations=[track,dict(track,focus=value)]))

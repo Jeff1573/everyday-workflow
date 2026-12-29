@@ -65,6 +65,25 @@
 .u-gauge i{display:block;background:var(--tone);height:100%;border-radius:9px}
 .u-flow .u-box{align-self:stretch;display:grid;align-content:center}
 .u-stage button:focus-visible{outline:3px solid #487ac5}
+
+.u-cinema{background:#061123;color:#e6f4ff;border-radius:16px;overflow:hidden;position:relative}
+.u-cinema canvas{display:block;width:100%;height:auto}
+.u-cinema .u-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 16px;border-top:1px solid #21384c}
+.u-cinema .u-controls button{border:0;background:#142b42;color:#d9f1ff;padding:6px 10px;font-size:14px}
+.u-cinema .u-controls button:hover{background:#235174}
+.u-cinema .u-controls button:disabled{opacity:.38}
+.u-cinema .u-controls small{color:#9bb7d0;margin-left:auto}
+.u-cinema:fullscreen{display:flex;flex-direction:column;justify-content:center}
+.u-cinema:fullscreen canvas{max-height:calc(100vh - 64px);object-fit:contain}
+.u-demo #u-switch{margin:10px 0}
+.u-demo #u-switch button{padding:6px 12px;font-size:14px}
+.u-demo .u-action{margin:10px 0}
+.u-demo h1{margin:4px 0}
+.u-demo #u-scene{min-width:0}
+.u-demo .u-alt{font-size:14px}
+@media(max-height:850px) and (min-width:950px){.u-demo{max-width:min(970px,calc(165vh - 440px))}.u-demo h1{font-size:26px}}
+#u-menu button{padding:6px 10px}
+.u-demo .u-cinema:fullscreen{max-width:none}
 </style>
 <script type="application/json" id="u-catalog">__TOPICS__</script>
 <script>
@@ -188,6 +207,7 @@
    if(!reduced&&!step.disabled)run(true)
  }
 
+ __DIRECTOR__
  function open(i,v=0){
    cleanup()
    const topic=list[i],version=topic.versions[v],r=data.find(x=>x.id===version.id)
@@ -200,7 +220,7 @@
       const src=data.find(x=>x.id===entry.id)
       return '<option '+(v===j?'selected':'')+' value="'+j+'">'+(j?'历史 ':'最近收录 ')+esc(src.created.slice(0,10)+' · '+src.client+' · '+src.version)+'</option>'
     }).join('')+'</select></div>':'')+
-    '<p>选择场景，观察变化。</p><div id="u-switch" class="u-line"></div><div id="u-scene" aria-live="polite"></div>'+
+    '<div id="u-switch" class="u-line"></div><div id="u-scene" aria-live="polite"></div>'+
     '<div class="u-line"><button id="u-prev">上一个</button><small id="u-pos"></small><button id="u-next">下一个 →</button></div>'+
     '<details><summary>容易忽略的情况</summary>'+esc(r.risk)+'</details>'+
     r.questions.map(([q,a,b])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p>'+esc(b)+'</details>').join('')+
@@ -213,7 +233,11 @@
      cleanup()
      el('u-pos').parentElement.hidden=!!version.animations
      el('u-pos').parentElement.style.display=version.animations?'none':'flex'
-     if(version.animations){animate(version.animations[n],cases[n],scene,from);return}
+     if(version.animations){
+       if(document.createElement('canvas').getContext('2d')) direct(version,cases,n,scene,from)
+       else animate(version.animations[n],cases[n],scene,from)
+       return
+     }
      el('u-scene').innerHTML='<div class="u-path">'+[['01　你做了什么',input],['02　系统怎么判断',why],['03　你会看到',result]].map(([a,b])=>'<div><small>'+a+'</small><strong>'+esc(b)+'</strong></div>').join('<span aria-hidden="true">→</span>')+'</div><div class="u-proof">依据　'+esc(proof)+'</div>'
      el('u-pos').textContent=(n+1)+' / '+cases.length
      el('u-next').onclick=()=>scene((n+1)%cases.length)
@@ -221,6 +245,7 @@
    }
    cases.forEach(([label],j)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>scene(j);el('u-switch').append(b)})
    scene(0)
+   window.lessonExtra?.(topic.key,target)
    target.scrollTop=0
    window.scrollTo(0,0)
  }
@@ -229,6 +254,7 @@
  mount()
  window.mountLessons=mount
  document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.u-demo')&&!document.querySelector('.u-demo'))for(const b of menu.children)b.removeAttribute('aria-current')})
+ window.showTopic=key=>{const i=list.findIndex(t=>t.key===key);if(i>=0)open(i)}
  const requested=list.findIndex(t=>location.hash==='#lesson-'+t.key)
  if(requested>=0)open(requested)
 })()

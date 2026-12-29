@@ -132,7 +132,7 @@ def validate_lesson(obj):
 
 
 def validate_track(t):
-    if not isinstance(t, dict) or set(t)-{"actions"} != {"kind","labels","frames"}:
+    if not isinstance(t, dict) or set(t)-{"actions","focus"} != {"kind","labels","frames"}:
         raise ValueError("Animation requires kind, labels and frames")
     kind, labels, frames = t["kind"], t["labels"], t["frames"]
     def short(v):
@@ -142,10 +142,12 @@ def validate_track(t):
         isinstance(a,list) and len(a)==3 and short(a[0]) and
         all(type(n) is int and n>=0 for n in a[1:]) for a in actions):
         raise ValueError("Actions need a label, case index and frame index")
-    if kind not in ("transfer","compare","rows","meter","flow"):
+    if kind not in ("auto","transfer","compare","rows","meter","flow"):
         raise ValueError("Unsupported animation kind")
     if not isinstance(labels,list) or not 2 <= len(labels) <= 8 or not all(map(short,labels)):
         raise ValueError("Expected 2–8 short labels")
+    if "focus" in t and not (type(t["focus"]) is int and 0<=t["focus"]<len(labels)):
+        raise ValueError("focus must be a zero-based label index")
     if kind in ("transfer","compare") and len(labels)!=2:
         raise ValueError("This view has two endpoints")
     if not isinstance(frames,list) or not 2 <= len(frames) <= 12:
@@ -184,7 +186,7 @@ def prepare(raw, root, client):
         raise ValueError("Only submit fields in the skill schema")
     x = dict(raw)
     if isinstance(x.get("lesson"),dict) and "animations" not in x["lesson"]:
-        raise ValueError("Understand 3.0 needs lesson.animations for every case. See SKILL.md")
+        raise ValueError("Understand 4.0 needs lesson.animations for every case. See SKILL.md")
     head = git(root,"rev-parse","--short=10","HEAD") or "local"
     branch = git(root,"branch","--show-current")
     x.setdefault("version", head + " · 工作区")
@@ -240,6 +242,7 @@ def refresh(folder, new, listing=False):
             pos = template.lower().rfind("</html>")
         if pos < 0:
             pos = len(template)
+        widget = widget.replace("__DIRECTOR__", TEMPLATE.with_name("director.js").read_text("utf8"))
         widget = widget.replace("__TOPICS__",encode(catalog))
         template = template[:pos] + widget + template[pos:]
     html = template.replace("__RECORDS__", encode(data),1)

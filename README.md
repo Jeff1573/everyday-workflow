@@ -1,4 +1,4 @@
-# Everyday Workflow 3.10
+# Everyday Workflow 3.11
 
 给 Claude Code 和 Codex 的个人项目工作流。[Wish 3.0](wish/SKILL.md) 对简单想法直接起草，对复杂想法先做只读调研、比较复用和自建方案，用流程图、简表或短文字给出待确认草案。明确任务按影响选择步骤，[Done 2.1](done/SKILL.md) 在交付时说明使用方法、附上实测证据。无需另装第三方技能。
 
@@ -8,7 +8,7 @@ Wish 3.0 静默核实，保留每个原始痛点。先在正文用自然短句�
 
 [Page Design 4.0](page-design/SKILL.md) 可单独分享。按任务识别界面变化，先核对产品价值与成熟交互，再独立演示、看图与复测。配套[检查器](page-design/check.py)可核对预览记录及截图配对，详见[使用示例](docs/guide.md)。
 
-按完整业务能力自动更新「动手理解」，切换条件看结果与依据，简单改动只汇总。详见 [Understand 2.0](understand/SKILL.md) 在功能完成并尝试验证后，由当前会话发布脱敏业务说明，再交 Done 附本地产品知识中心链接。多会话、同仓库 worktree 自动汇总。无需服务或插件。只读对话跳过，受限环境需有个人知识目录写入权限。详见[本地存储说明](understand/references/record.md)。
+按完整业务能力自动更新「动手理解」，用传输、行变化、比对、数值或流程动画演示变化，可暂停、单步、重播，简单改动只汇总。详见 [Understand 3.0](understand/SKILL.md) 在功能完成并尝试验证后，由当前会话发布脱敏业务说明，再交 Done 附本地产品知识中心链接。多会话、同仓库 worktree 自动汇总。无需服务或插件。只读对话跳过，受限环境需有个人知识目录写入权限。详见[本地存储说明](understand/references/record.md)。
 
 完整分享请复制整个 page-design 目录。先按用户范围和项目约束确定交付物，再做去重、替代比较、独立审查与本机经验检索。支持 [Understand 联动](docs/page-design.md)，不依赖外部插件。
 
@@ -18,7 +18,7 @@ Wish 3.0 静默核实，保留每个原始痛点。先在正文用自然短句�
 
 ## 在目标项目里对助手说
 
-> 请从 https://github.com/Jeff1573/everyday-workflow 安装 Everyday 3.10 到当前项目，仅个人本地生效。先查看完整仓库里的 everyday-init/SKILL.md 和安装脚本，预检后再安装。保留我的规则和进度，遇到冲突先停止。不要改全局设置或提交。
+> 请从 https://github.com/Jeff1573/everyday-workflow 安装 Everyday 3.11 到当前项目，仅个人本地生效。先查看完整仓库里的 everyday-init/SKILL.md 和安装脚本，预检后再安装。保留我的规则和进度，遇到冲突先停止。不要改全局设置或提交。
 
 也可把完整发布仓库放在项目外，在发布目录运行以下命令。需要 Python 3.10+ 和 Git。把路径换成目标项目根目录。
 

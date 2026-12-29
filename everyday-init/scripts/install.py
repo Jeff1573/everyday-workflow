@@ -1,4 +1,4 @@
-"""Everyday 3.10 local installer. Python 3.10+, no network or external packages."""
+"""Everyday 3.11 local installer. Python 3.10+, no network or external packages."""
 import argparse
 import hashlib
 import json

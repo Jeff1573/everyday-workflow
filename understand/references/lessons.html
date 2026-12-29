@@ -20,6 +20,51 @@
 @keyframes u-open{from{opacity:.25;transform:translateY(6px)}}
 @media(max-width:850px){.u-demo .u-path{grid-template-columns:1fr}.u-path>span{transform:rotate(90deg)}.u-path>div{padding:12px}}
 @media(prefers-reduced-motion:reduce){.u-path>div{animation:none}}
+.u-stage{background:#f3f7fa;border:1px solid #dfe7ec;border-radius:16px;padding:20px;margin:12px 0}
+.u-demo .u-stage button{font-size:14px;padding:7px 13px}
+.u-stage .u-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.u-stage .u-tools button:first-child{background:#183c50;color:white}
+.u-stage button:disabled{opacity:.5;cursor:default}
+.u-track{height:5px;display:flex;gap:5px;margin-top:14px}
+.u-track i{flex:1;background:#dbe4e8;border-radius:8px}
+.u-track i.on{background:var(--tone)}
+.u-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--tone);font-weight:650;margin-bottom:16px}
+.u-board{display:flex;align-items:center;gap:10px;min-height:135px}
+.u-box{background:white;flex:1;min-width:0;border:1px solid #d6e2ea;border-radius:12px;text-align:center;padding:16px 6px;box-shadow:0 3px 5px #17354407}
+.u-box b{display:block;color:#14384a;font-size:clamp(17px,2.2vw,27px);font-variant-numeric:tabular-nums}
+.u-box svg{width:36px;height:36px;stroke:#256d84;fill:none;stroke-width:1.6;stroke-linejoin:round}
+.u-box small{display:block}
+.u-bridge{width:22%;position:relative;height:2px;background:var(--tone)}
+.u-bridge i{position:absolute;background:var(--tone);width:14px;height:14px;border:3px solid white;box-shadow:0 0 0 1px var(--tone);top:-7px;border-radius:50%}
+.u-bridge b{position:absolute;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:white;color:var(--tone);width:40px;text-align:center;font-size:24px}
+.u-stack{position:relative;display:block}
+.u-row{display:flex;position:absolute;left:0;right:0;align-items:center;gap:12px;background:white;padding:6px 12px;border-radius:7px;min-height:42px}
+.u-row b{font-variant-numeric:tabular-nums;color:var(--tone);min-width:72px}
+.u-scale{display:grid;gap:10px;width:100%}
+.u-scale section{background:white;padding:10px;border-radius:8px}
+.u-scale section b{float:right;color:var(--tone)}
+.u-scale i{display:block;height:10px;border-radius:6px;background:var(--tone);margin-top:7px;transform-origin:left}
+.u-flow{flex-wrap:wrap}
+.u-flow .u-box{min-width:95px}
+.u-flow b{font-size:17px}
+.u-demo .u-why{color:#385568;padding:8px 0}
+@media(max-width:600px){.u-stage{padding:12px}.u-board{gap:4px}.u-box b{font-size:17px}.u-bridge{width:16%}.u-stage .u-tools button{padding:6px 9px}.u-caption{font-size:14px}.u-row{font-size:13px}}
+
+
+.u-row del{color:#748698;font-size:14px}
+.u-row em{margin-left:auto;font-style:normal;color:#586d7d;font-size:14px}
+.u-row.u-gone{background:transparent;color:#8f4538;border:1px dashed #d8b8aa}
+.u-row.u-gone del{color:#8f4538}
+.u-action{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.u-demo .u-action button{color:#07594d;border-color:#80b6a7}
+.u-demo .u-action:empty{display:none}
+.u-bridge:after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;transform:rotate(45deg);border-right:2px solid var(--tone);border-top:2px solid var(--tone)}
+.u-bridge:not(:has(i)):after{display:none}
+@media(max-width:600px){.u-stack .u-row{padding:3px;gap:5px;min-height:40px}.u-stack .u-row b{min-width:46px}.u-row em,.u-row del{font-size:12px}}
+.u-gauge{margin:8px 8%;height:10px;background:#e2eaf1;border-radius:9px;overflow:hidden}
+.u-gauge i{display:block;background:var(--tone);height:100%;border-radius:9px}
+.u-flow .u-box{align-self:stretch;display:grid;align-content:center}
+.u-stage button:focus-visible{outline:3px solid #487ac5}
 </style>
 <script type="application/json" id="u-catalog">__TOPICS__</script>
 <script>
@@ -39,7 +84,112 @@
      aside.prepend(title,menu)
    }
  }
+ let cleanup=()=>{}
+ function animate(track,info,jump,from){
+   const {labels,frames,kind}=track
+   const stage=el('u-scene')
+   stage.innerHTML='<div class="u-stage"><div class="u-caption"><span></span><small></small></div><div class="u-board"></div><div class="u-action"></div><div class="u-track"></div><div class="u-tools"><button id="u-play"></button><button id="u-back">上一步</button><button id="u-step">下一步</button><button id="u-restart">重播</button></div></div><div class="u-why">'+esc(info[3])+'</div><small>依据　'+esc(info[4])+'</small>'
+   const board=stage.querySelector('.u-board'), wrap=board.parentElement,play=el('u-play'),back=el('u-back'),step=el('u-step')
+   let pos=0,playing=false,clock=0,start,delay,fx=[]
+   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+   const duration=1800
+   const icon=d=>'<svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+d+'"/></svg>'
+   const icons=['M3 5h26v18H3z M16 23v5 M9 28h14','M4 4h24v10H4z M4 18h24v10H4z M8 9h3 M8 23h3 M17 9h7 M17 23h7']
+   const max=Math.max(1,...frames.flatMap(f=>f.slice(2).map(v=>Math.abs(parseFloat(v)||0))))
+   function motion(node,frames,ms=660){
+     if(!reduced)fx.push(node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'both'}))
+   }
+   function render(i,instant=false){
+     clearTimeout(clock);fx.forEach(a=>a.cancel());fx=[]
+     const old=frames[pos].slice(2),[caption,state,...values]=frames[i]
+     pos=i;delay=duration
+     wrap.style.setProperty('--tone',({idle:'#49657d',move:'#1669b9',ok:'#08775d',warn:'#a85f09',stop:'#bc3c34'})[state])
+     wrap.querySelector('.u-caption span').textContent=caption
+     wrap.querySelector('.u-caption small').textContent=(i+1)+' / '+frames.length
+     wrap.querySelector('.u-track').innerHTML=frames.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')
+     board.className='u-board u-'+kind
+     if(kind==='rows'){
+       board.classList.add('u-stack')
+       board.style.height=labels.length*47+'px'
+       const y=(arr,j)=>arr.slice(0,j).filter(x=>x!=='×').length*47
+       board.innerHTML=labels.map((l,j)=>{
+         const v=values[j],removed=v==='×',top=y(values,j)
+         const orig=frames[0][j+2],goneBefore=values.slice(0,j).filter(x=>x==='×').length
+         const slot=removed?(values.filter(x=>x!=='×').length+goneBefore)*47:top
+         const prior=orig!==v&&orig!=='×'?'<em><del>'+esc(orig)+'</del> → '+esc(v)+'</em>':''
+         if(removed)return '<div class="u-row u-gone" style="top:'+slot+'px" aria-hidden="true"><del>'+esc(orig)+'　'+esc(l)+'</del>　已移除</div>'
+         return '<div class="u-row" style="top:'+slot+'px"><b>'+esc(v)+'</b>'+esc(l)+prior+'</div>'
+       }).join('')
+       if(!instant)Array.from(board.children).forEach((row,j)=>{
+         const gone=values[j]==='×'
+         if(gone)motion(row,[{opacity:0},{opacity:0},{opacity:1}],850)
+         else motion(row,[{transform:'translateY('+(y(old,j)-y(values,j))+'px)',opacity:old[j]==='×'?0:1},{transform:'none',opacity:1}],850)
+       })
+     }else if(kind==='meter'){
+       board.innerHTML='<div class="u-scale">'+labels.map((l,j)=>'<section><b>'+esc(values[j])+'</b>'+esc(l)+'<i></i></section>').join('')+'</div>'
+       board.querySelectorAll('i').forEach((bar,j)=>{
+         const pct=x=>Math.min(100,Math.abs(parseFloat(x)||0)/max*100)+'%'
+         bar.style.width=pct(values[j])
+         if(!instant)motion(bar,[{width:pct(old[j])},{width:pct(values[j])}],920)
+       })
+     }else{
+       const signal={idle:'…',move:'→',stop:'×',warn:'?',ok:'✓'}[state]
+       const bridge=kind==='flow'?'<span aria-hidden="true">→</span>':'<div class="u-bridge">'+(state==='move'&&!reduced?'<i></i>':'<b>'+signal+'</b>')+'</div>'
+       board.innerHTML=labels.map((l,j)=>'<div class="u-box">'+(kind==='transfer'?icon(icons[j]):'')+'<small>'+esc(l)+'</small><b>'+esc(values[j])+'</b></div>').join(bridge)
+       if(kind==='flow'||kind==='transfer'){
+         const number=s=>{const found=s.match(/-?\d+(?:\.\d+)?/g);return found?.length===1?Number(found[0]):null}
+         const columns=labels.map((_,j)=>frames.map(f=>number(f[j+2])))
+         board.querySelectorAll('.u-box').forEach((box,j)=>{
+           const numbers=columns[j],n=numbers[i]
+           if(n===null||n<0||!numbers.some(x=>x!==null&&x!==n))return
+           const peak=Math.max(1,...(kind==='transfer'?columns.flat():numbers))
+           const gauge=document.createElement('div')
+           gauge.className='u-gauge'
+           const bar=document.createElement('i')
+           gauge.append(bar);box.append(gauge)
+           bar.style.width=(100*n/peak)+'%'
+           if(!instant)motion(bar,[{width:100*Math.max(0,number(old[j])??n)/peak+'%'},{width:bar.style.width}],950)
+         })
+       }
+       const dot=board.querySelector('.u-bridge i')
+       if(dot)motion(dot,[{left:'0%'},{left:'calc(100% - 14px)'}],1500)
+     }
+     if(!instant)board.querySelectorAll('.u-row,.u-box b,.u-scale b').forEach((b,j)=>{
+       if(kind==='rows')b=b.querySelector('b')
+       if(b&&old[j]!==values[j])motion(b,[{background:'#ffdf91',transform:'translateY(-4px)'},{background:'transparent',transform:'none'}],970)
+     })
+     back.disabled=!i;step.disabled=i===frames.length-1
+     run(playing)
+   }
+   function run(on){
+     clearTimeout(clock)
+     if(playing&&!on)delay=Math.max(0,delay-(performance.now()-start))
+     playing=on
+     play.textContent=on?'暂停':'播放'
+     play.disabled=!on&&step.disabled
+     if(on){
+       start=performance.now()
+       fx.forEach(a=>{if(a.playState==='paused')a.play()})
+       clock=setTimeout(()=>{if(!wrap.isConnected||step.disabled)run(false);else render(pos+1)},delay)
+     }else fx.forEach(a=>{if(a.playState==='running')a.pause()})
+   }
+   function seek(i){run(false);render(i,true);fx.forEach(a=>a.finish())}
+   function restart(){seek(0);run(true)}
+   play.onclick=()=>!playing&&step.disabled?restart():run(!playing)
+   back.onclick=()=>seek(pos-1);step.onclick=()=>seek(pos+1)
+   el('u-restart').onclick=restart
+   cleanup=()=>{clearTimeout(clock);fx.forEach(a=>a.cancel())}
+   for(const [name,k,f] of track.actions||[]){
+     const a=document.createElement('button');a.textContent=name
+     a.onclick=()=>jump(k,f)
+     wrap.querySelector('.u-action').append(a)
+   }
+   seek(from)
+   if(!reduced&&!step.disabled)run(true)
+ }
+
  function open(i,v=0){
+   cleanup()
    const topic=list[i],version=topic.versions[v],r=data.find(x=>x.id===version.id)
    if(typeof window.beforeLesson==='function')window.beforeLesson(topic.name)
    for(const [j,b] of [...menu.children].entries())b.setAttribute('aria-current',String(i===j))
@@ -50,16 +200,20 @@
       const src=data.find(x=>x.id===entry.id)
       return '<option '+(v===j?'selected':'')+' value="'+j+'">'+(j?'历史 ':'最近收录 ')+esc(src.created.slice(0,10)+' · '+src.client+' · '+src.version)+'</option>'
     }).join('')+'</select></div>':'')+
-    '<p>换个条件，看看结果为什么不同。</p><div id="u-switch" class="u-line"></div><div id="u-scene" aria-live="polite"></div>'+
+    '<p>选择场景，观察变化。</p><div id="u-switch" class="u-line"></div><div id="u-scene" aria-live="polite"></div>'+
     '<div class="u-line"><button id="u-prev">上一个</button><small id="u-pos"></small><button id="u-next">下一个 →</button></div>'+
     '<details><summary>容易忽略的情况</summary>'+esc(r.risk)+'</details>'+
     r.questions.map(([q,a,b])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p>'+esc(b)+'</details>').join('')+
     '<details><summary>查看依据和验证范围</summary>'+esc(r.scope)+r.evidence.map(a=>'<p>'+esc(a.join(' · '))+'</p>').join('')+'</details></div>'
    if(el('u-ver'))el('u-ver').onchange=e=>open(i,+e.target.value)
    const cases=version.cases
-   function scene(n){
+   function scene(n,from=0){
      const [,input,result,why,proof]=cases[n]
      for(const [j,b] of [...el('u-switch').children].entries())b.setAttribute('aria-pressed',String(n===j))
+     cleanup()
+     el('u-pos').parentElement.hidden=!!version.animations
+     el('u-pos').parentElement.style.display=version.animations?'none':'flex'
+     if(version.animations){animate(version.animations[n],cases[n],scene,from);return}
      el('u-scene').innerHTML='<div class="u-path">'+[['01　你做了什么',input],['02　系统怎么判断',why],['03　你会看到',result]].map(([a,b])=>'<div><small>'+a+'</small><strong>'+esc(b)+'</strong></div>').join('<span aria-hidden="true">→</span>')+'</div><div class="u-proof">依据　'+esc(proof)+'</div>'
      el('u-pos').textContent=(n+1)+' / '+cases.length
      el('u-next').onclick=()=>scene((n+1)%cases.length)

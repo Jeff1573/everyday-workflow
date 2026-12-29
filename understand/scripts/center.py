@@ -105,7 +105,7 @@ def validate(x):
 
 
 def validate_lesson(obj):
-    if not isinstance(obj, dict) or set(obj) != {"key","name","cases"}:
+    if not isinstance(obj, dict) or set(obj) - {"animations"} != {"key","name","cases"}:
         raise ValueError("Expected lesson key, name and cases")
     if not isinstance(obj["key"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{1,59}", obj["key"]):
         raise ValueError("Invalid topic key")
@@ -119,6 +119,45 @@ def validate_lesson(obj):
         raise ValueError("Supply 2–12 distinct cases with five text cells")
 
 
+    if "animations" in obj:
+        tracks = obj["animations"]
+        if not isinstance(tracks, list) or len(tracks) != len(cases):
+            raise ValueError("One animation per case required")
+        for track in tracks:
+            validate_track(track)
+        for track in tracks:
+            for label, target, index in track.get("actions",[]):
+                if target >= len(tracks) or index >= len(tracks[target]["frames"]):
+                    raise ValueError("Action target outside lesson")
+
+
+def validate_track(t):
+    if not isinstance(t, dict) or set(t)-{"actions"} != {"kind","labels","frames"}:
+        raise ValueError("Animation requires kind, labels and frames")
+    kind, labels, frames = t["kind"], t["labels"], t["frames"]
+    def short(v):
+        return isinstance(v,str) and v.strip() and len(v)<=64
+    actions=t.get("actions",[])
+    if not isinstance(actions,list) or len(actions)>5 or not all(
+        isinstance(a,list) and len(a)==3 and short(a[0]) and
+        all(type(n) is int and n>=0 for n in a[1:]) for a in actions):
+        raise ValueError("Actions need a label, case index and frame index")
+    if kind not in ("transfer","compare","rows","meter","flow"):
+        raise ValueError("Unsupported animation kind")
+    if not isinstance(labels,list) or not 2 <= len(labels) <= 8 or not all(map(short,labels)):
+        raise ValueError("Expected 2–8 short labels")
+    if kind in ("transfer","compare") and len(labels)!=2:
+        raise ValueError("This view has two endpoints")
+    if not isinstance(frames,list) or not 2 <= len(frames) <= 12:
+        raise ValueError("Expected 2–12 animation frames")
+    for frame in frames:
+        if (not isinstance(frame,list) or len(frame)!=len(labels)+2 or not all(map(short,frame))
+                or frame[1] not in ("idle","move","ok","warn","stop")):
+            raise ValueError("Frame needs caption, state and one string per label")
+    if all(f[2:]==frames[0][2:] for f in frames):
+        raise ValueError("Show a change in business values")
+
+
 def topics(data, overrides):
     result = {}
     for row in data:
@@ -130,8 +169,9 @@ def topics(data, overrides):
         validate_lesson(item)
         key = item["key"]
         group = result.setdefault(key, dict(key=key, name=item["name"], versions=[]))
-        if not any(v["cases"] == item["cases"] for v in group["versions"]):
-            group["versions"].append(dict(id=row["id"], cases=item["cases"]))
+        tracks = item.get("animations")
+        if not any(v["cases"] == item["cases"] and v["animations"]==tracks for v in group["versions"]):
+            group["versions"].append(dict(id=row["id"], cases=item["cases"], animations=tracks))
     return list(result.values())
 
 
@@ -143,6 +183,8 @@ def prepare(raw, root, client):
     if not isinstance(raw,dict) or raw.keys() - set(TEXT + list(TABLES) + ["priority","lesson"]):
         raise ValueError("Only submit fields in the skill schema")
     x = dict(raw)
+    if isinstance(x.get("lesson"),dict) and "animations" not in x["lesson"]:
+        raise ValueError("Understand 3.0 needs lesson.animations for every case. See SKILL.md")
     head = git(root,"rev-parse","--short=10","HEAD") or "local"
     branch = git(root,"branch","--show-current")
     x.setdefault("version", head + " · 工作区")

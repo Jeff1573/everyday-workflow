@@ -20,3 +20,16 @@ class Teaching(unittest.TestCase):
                       dict(key="fee",name="a",cases=[["v"]*5]*2)):
             with self.assertRaises(ValueError):
                 validate_lesson(value)
+
+    def test_animation_validation(self):
+        track=dict(kind="flow", labels=["stock","order"],
+                   frames=[["start","idle","9","3"],["end","ok","6","3"]])
+        item=dict(key="stock",name="stock",cases=[["a"]*5,["b"]*5],animations=[track,track])
+        validate_lesson(item)
+        for defect in [dict(actions=[["play",2,0]]), dict(kind="script"),
+                       dict(frames=[track["frames"][0]]*2),dict(labels=["x","y","z"])]:
+            with self.assertRaises(ValueError):
+                validate_lesson(dict(item,animations=[track,dict(track,**defect)]))
+        old={k:v for k,v in item.items() if k!="animations"}
+        validate_lesson(old)
+        self.assertEqual(len(topics([dict(id="new",lesson=item),dict(id="old",lesson=old)],{})[0]["versions"]),2)

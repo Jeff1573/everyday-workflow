@@ -7,4 +7,4 @@
 
 ## 功能完成
 
-- 功能收尾必须自动归档。Understand 2.0 按完整业务能力判断，先列出已有主题。复杂分支、计算或跨步骤功能在交接 JSON 附 lesson 和正常、反例，复用同一主题键更新动手理解。简单操作只汇总。每次完成功能（含独立小功能）或行为修复且尝试验证后，先实际读取 understand/SKILL.md 并执行其中的 center.py publish，再由 done 统一汇报一次并附本地产品知识中心链接，无需用户点名或另行提醒。Claude 读取 ~/.claude/skills/understand，Codex 读取 ~/.agents/skills/understand，项目同名优先。在允许本地写入时授权此步骤仅写入个人 ~/.local/share/everyday/knowledge/，多个会话独立提交并自动合并。只读问答、未实施、纯展示调整或禁止写入时不归档。无权限、执行失败如实说明，不冒报成功。
+- 功能收尾必须自动归档。Understand 3.0 按完整业务能力判断，先列出已有主题。复杂分支、计算或跨步骤功能在交接 JSON 附 lesson、逐场景动画 animations 和正常、反例，播放并核对结果，复用同一主题键更新动手理解。简单操作只汇总。每次完成功能（含独立小功能）或行为修复且尝试验证后，先实际读取 understand/SKILL.md 并执行其中的 center.py publish，再由 done 统一汇报一次并附本地产品知识中心链接，无需用户点名或另行提醒。Claude 读取 ~/.claude/skills/understand，Codex 读取 ~/.agents/skills/understand，项目同名优先。在允许本地写入时授权此步骤仅写入个人 ~/.local/share/everyday/knowledge/，多个会话独立提交并自动合并。只读问答、未实施、纯展示调整或禁止写入时不归档。无权限、执行失败如实说明，不冒报成功。

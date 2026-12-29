@@ -31,11 +31,11 @@ for tool, entry in [(".claude","CLAUDE.md"),(".codex","AGENTS.md")]:
         block, after = tail.split(end)
         block = block.replace("给可复制的草案，请用户确认整版并停下","关键事实核实后才给待确认草案")
         import re
-        block = re.sub(r"Workflow (?:2[.]3|3[.][0-9])(?![0-9])", "Workflow 3.10",
+        block = re.sub(r"Workflow (?:2[.]3|3[.](?:10|[0-9]))(?![0-9])", "Workflow 3.11",
                        block.split("## 单一调度规则")[0]).replace("Done 2.0","Done 2.1").replace("Wish 2.1","Wish 3.0").replace("Wish 2.2","Wish 3.0")
     else:
         before, after = old+"\n", "\n"
-        block = f"\n# Everyday Workflow 3.10\n开发前读取 ~/{tool}/everyday/workflow.md、principles.md 和 risk-levels.md，页面另读 ui-design.md。初步想法读取 wish，完成后读取 done。\n"
+        block = f"\n# Everyday Workflow 3.11\n开发前读取 ~/{tool}/everyday/workflow.md、principles.md 和 risk-levels.md，页面另读 ui-design.md。初步想法读取 wish，完成后读取 done。\n"
     block = block.replace("优先项目版本，否则读取", "除 Page Design 依下方分层规则外，优先项目版本，否则读取") if "除 Page Design 依下方" not in block else block
     changes[target] = (before+begin+block.rstrip()+"\n## 单一调度规则"+route+end+after).encode()
     for src in ref.glob("*.md"):

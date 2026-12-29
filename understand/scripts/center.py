@@ -99,11 +99,48 @@ def validate(x):
             raise ValueError(f"{k} requires non-empty rows with {size} strings")
     if not re.fullmatch("[a-z0-9-]{3,71}", str(x.get("id",""))):
         raise ValueError("Invalid record id")
+    if "lesson" in x and x["lesson"] is not None:
+        validate_lesson(x["lesson"])
     return x
 
 
+def validate_lesson(obj):
+    if not isinstance(obj, dict) or set(obj) != {"key","name","cases"}:
+        raise ValueError("Expected lesson key, name and cases")
+    if not isinstance(obj["key"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{1,59}", obj["key"]):
+        raise ValueError("Invalid topic key")
+    if not isinstance(obj["name"], str) or not 1 <= len(obj["name"].strip()) <= 48:
+        raise ValueError("Invalid lesson name")
+    cases = obj["cases"]
+    if not isinstance(cases,list) or not 2 <= len(cases) <= 12 or not all(
+        isinstance(row,list) and len(row)==5 and all(isinstance(v,str) and v.strip() and len(v)<=900 for v in row)
+        for row in cases
+    ) or len({row[0].strip() for row in cases})!=len(cases):
+        raise ValueError("Supply 2–12 distinct cases with five text cells")
+
+
+def topics(data, overrides):
+    result = {}
+    for row in data:
+        if row.get("client") == "page-design":
+            continue
+        item = overrides.get(row["id"], row.get("lesson"))
+        if item is None:
+            continue
+        validate_lesson(item)
+        key = item["key"]
+        group = result.setdefault(key, dict(key=key, name=item["name"], versions=[]))
+        if not any(v["cases"] == item["cases"] for v in group["versions"]):
+            group["versions"].append(dict(id=row["id"], cases=item["cases"]))
+    return list(result.values())
+
+
+def encode(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("<",r"\u003c").replace(">",r"\u003e").replace("&",r"\u0026")
+
+
 def prepare(raw, root, client):
-    if not isinstance(raw,dict) or raw.keys() - set(TEXT + list(TABLES) + ["priority"]):
+    if not isinstance(raw,dict) or raw.keys() - set(TEXT + list(TABLES) + ["priority","lesson"]):
         raise ValueError("Only submit fields in the skill schema")
     x = dict(raw)
     head = git(root,"rev-parse","--short=10","HEAD") or "local"
@@ -119,7 +156,7 @@ def prepare(raw, root, client):
     return validate(x)
 
 
-def refresh(folder, new):
+def refresh(folder, new, listing=False):
     records = guard(folder / "records")
     records.mkdir(exist_ok=True)
     rows = {}
@@ -138,20 +175,42 @@ def refresh(folder, new):
     template = (private if private.exists() else TEMPLATE).read_text("utf-8-sig")
     if template.count("__RECORDS__") != 1:
         raise ValueError("Expected exactly one data slot")
-    if new and new["id"] not in rows:
+    write = new and new["id"] not in rows
+    if write:
         rows[new["id"]] = new
-        atomic(records / (new["id"]+".json"), json.dumps(new, ensure_ascii=False, indent=2))
+    local = guard(folder / "lessons.local.json")
+    overrides = json.loads(local.read_text("utf-8-sig")) if local.exists() else {}
+    if not isinstance(overrides,dict) or overrides.keys()-rows.keys():
+        raise ValueError("Local lesson must reference existing record")
+    data = sorted(rows.values(), key=lambda r: (r.get("created",""),r["id"]), reverse=True)
+    catalog = topics(data, overrides)
+    if listing:
+        for item in catalog:
+            print(item["key"], item["name"])
+        print("topics",len(catalog))
+        return
     if not rows:
         raise ValueError("No records yet")
-    data = sorted(rows.values(), key=lambda r: (r.get("created",""),r["id"]), reverse=True)
-    safe = json.dumps(data, ensure_ascii=False).replace("<",r"\u003c").replace(">",r"\u003e").replace("&",r"\u0026")
-    atomic(folder / "index.html", template.replace("__RECORDS__", safe))
+    if catalog:
+        widget = TEMPLATE.with_name("lessons.html").read_text("utf8")
+        pos = template.lower().rfind("</body>")
+        if pos < 0:
+            pos = template.lower().rfind("</html>")
+        if pos < 0:
+            pos = len(template)
+        widget = widget.replace("__TOPICS__",encode(catalog))
+        template = template[:pos] + widget + template[pos:]
+    html = template.replace("__RECORDS__", encode(data),1)
+    if write:
+        atomic(records / (new["id"]+".json"), json.dumps(new, ensure_ascii=False, indent=2))
+    atomic(folder / "index.html", html)
+    print("topics",len(catalog))
     print("records",len(data),new["id"] if new else "rebuilt")
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action",choices=["publish","rebuild","path"])
+    parser.add_argument("action",choices=["publish","rebuild","path","topics"])
     parser.add_argument("--project",type=Path,default=Path.cwd())
     parser.add_argument("--client",type=str.lower,choices=["codex","claude","manual"],default="manual")
     parser.add_argument("--input",type=Path,help="UTF-8 JSON (defaults to stdin)")
@@ -168,7 +227,7 @@ def main():
                 raise ValueError("Record too large")
             new = prepare(json.loads(raw.decode("utf-8-sig")),root,args.client)
         with locked(folder):
-            refresh(folder,new)
+            refresh(folder,new,args.action=="topics")
     print((folder/"index.html").as_posix())
 
 

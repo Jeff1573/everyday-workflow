@@ -1,4 +1,4 @@
-# Everyday Workflow 3.9
+# Everyday Workflow 3.10
 @.everyday/workflow.md
 @.everyday/project.md
 @.everyday/principles.md
@@ -15,5 +15,5 @@ Done 2.1 内含演示。默认只写「变化、怎么用、验证」三行，�
 - Page Design 4.0 单一调度（同名优先规则的设计特例）。明确排查、对比、设计页面、表格、表单、交互预览或新增可见路径时，先读全局 4.0 的 SKILL.md（Claude ~/.claude/skills/page-design，Codex ~/.agents/skills/page-design，缺失才用已安装项目版 4.0）。项目同名技能也要读取，只提供业务与视觉约束、候选数量、审批和构建工具。同一阶段不重复主持。用户明确要求优先，其次项目硬规则、4.0 通用方法、历史经验。完整设计按 4.0 先 recall 和 plan，检查去掉每项会损失什么，比较业务、技术、呈现、交互、UI，授权使用独立只读审查者复核预览，验证后 check 并按权限 remember 到个人知识目录，联动 Understand rebuild。审查者不再派人。只读咨询不落盘，痛点先 Wish，轻量改动局部验证。不得覆盖团队规则或把项目经验写进通用包。
 - 完整预览先核对用户任务、现状与同类产品依据，再独立演示；实际打开前后截图，按发现改进，同条件复验正常与失败恢复。交付前按技能检查证据，缺项标未验，禁止假报通过。预览停下等确认，不改正式页。确认设计不等于实施授权。
 - 跨模块设计由 architect 主持，按需参考 domain-modeling、codebase-design。明确授权后 implement 主持实施，tdd 辅助验证。to-tickets 仅按要求拆分。
-- 功能收尾必须自动归档。每次完成功能（含独立小功能）或行为修复且尝试验证后，先实际读取 understand/SKILL.md 并执行其中的 center.py publish，再由 done 统一汇报一次并附本地产品知识中心链接，无需用户点名或另行提醒。Claude 读取 ~/.claude/skills/understand，Codex 读取 ~/.agents/skills/understand，项目同名优先。在允许本地写入时授权此步骤仅写入个人 ~/.local/share/everyday/knowledge/，多个会话独立提交并自动合并。只读问答、未实施、纯展示调整或禁止写入时不归档。无权限、执行失败如实说明，不冒报成功。
+- 功能收尾必须自动归档。Understand 2.0 按完整业务能力判断，先列出已有主题。复杂分支、计算或跨步骤功能在交接 JSON 附 lesson 和正常、反例，复用同一主题键更新动手理解。简单操作只汇总。每次完成功能（含独立小功能）或行为修复且尝试验证后，先实际读取 understand/SKILL.md 并执行其中的 center.py publish，再由 done 统一汇报一次并附本地产品知识中心链接，无需用户点名或另行提醒。Claude 读取 ~/.claude/skills/understand，Codex 读取 ~/.agents/skills/understand，项目同名优先。在允许本地写入时授权此步骤仅写入个人 ~/.local/share/everyday/knowledge/，多个会话独立提交并自动合并。只读问答、未实施、纯展示调整或禁止写入时不归档。无权限、执行失败如实说明，不冒报成功。
 - 归档步骤后只用 done 收尾一次，demo 合并在内。仅用户明确要求 /bro、$bro 或说人话时用 bro 改写上一条，不再调用 done。session-distill、weekly-report 仅按需手动调用。

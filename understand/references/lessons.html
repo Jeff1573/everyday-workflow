@@ -1,0 +1,81 @@
+<style>
+#u-menu{display:grid;gap:3px;margin:8px 0;max-height:32vh;overflow:auto}
+#u-menu button,.u-demo button,.u-demo select{font:inherit;cursor:pointer;background:white;color:#26445a;border:1px solid #cedbe4;border-radius:9px;padding:9px 14px;white-space:normal;overflow-wrap:anywhere}
+#u-menu button{text-align:left;font-size:14px}
+#u-menu button[aria-current=true],.u-demo button[aria-pressed=true]{background:#12665d;color:white;border-color:#12665d}
+.u-demo{max-width:970px;margin:0 auto;color:#182e41;line-height:1.65;font-size:16px;overflow-wrap:anywhere}
+.u-demo h1{font-size:clamp(24px,3vw,34px);line-height:1.35;margin:10px 0}
+.u-demo small{color:#506575;font-size:13px}
+.u-demo .u-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.u-demo .u-line select{max-width:100%}
+.u-demo .u-path{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch;gap:4px;margin:20px 0}
+.u-path>div{background:#fff;border:1px solid #d8e2e6;border-radius:14px;padding:19px;animation:u-open .32s ease-out both}
+.u-path>div:nth-of-type(2){animation-delay:.12s}
+.u-path>div:last-child{background:#e3f4ee;border-color:#a9dacc;color:#07594d;animation-delay:.24s}
+.u-path>span{align-self:center;text-align:center;color:#137669;font-size:23px}
+.u-path strong{display:block;font-size:17px;margin-top:10px}
+.u-demo details{padding:14px 0;border-bottom:1px solid #dae3e8}
+.u-demo summary{cursor:pointer;font-weight:600}
+.u-demo .u-proof{border-left:3px solid #bc8430;background:#fff9eb;padding:14px 18px;font-size:14px}
+@keyframes u-open{from{opacity:.25;transform:translateY(6px)}}
+@media(max-width:850px){.u-demo .u-path{grid-template-columns:1fr}.u-path>span{transform:rotate(90deg)}.u-path>div{padding:12px}}
+@media(prefers-reduced-motion:reduce){.u-path>div{animation:none}}
+</style>
+<script type="application/json" id="u-catalog">__TOPICS__</script>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id)
+ const list=JSON.parse(el('u-catalog').textContent),data=JSON.parse(el('data').textContent)
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const host=el('view'),menu=document.createElement('div')
+ menu.id='u-menu'
+ const mount=()=>{
+   const slot=el('lesson-slot')
+   if(slot)slot.append(menu)
+   else {
+     const aside=document.querySelector('aside')||document.body
+     const title=document.createElement('b')
+     title.textContent='动手理解'
+     aside.prepend(title,menu)
+   }
+ }
+ function open(i,v=0){
+   const topic=list[i],version=topic.versions[v],r=data.find(x=>x.id===version.id)
+   if(typeof window.beforeLesson==='function')window.beforeLesson(topic.name)
+   for(const [j,b] of [...menu.children].entries())b.setAttribute('aria-current',String(i===j))
+   const target=host||el('u-fallback')
+   target.innerHTML='<div class="u-demo"><small>动手理解　 /　'+esc(r.module)+'　 ·　 本地模拟</small><h1>'+esc(topic.name)+'</h1>'+
+    '<small>'+esc(r.stage)+'　·　'+esc(r.version)+'</small>'+
+    (topic.versions.length>1?'<div class="u-line">按收录时间切换 <select id="u-ver" aria-label="历史版本">'+topic.versions.map((entry,j)=>{
+      const src=data.find(x=>x.id===entry.id)
+      return '<option '+(v===j?'selected':'')+' value="'+j+'">'+(j?'历史 ':'最近收录 ')+esc(src.created.slice(0,10)+' · '+src.client+' · '+src.version)+'</option>'
+    }).join('')+'</select></div>':'')+
+    '<p>换个条件，看看结果为什么不同。</p><div id="u-switch" class="u-line"></div><div id="u-scene" aria-live="polite"></div>'+
+    '<div class="u-line"><button id="u-prev">上一个</button><small id="u-pos"></small><button id="u-next">下一个 →</button></div>'+
+    '<details><summary>容易忽略的情况</summary>'+esc(r.risk)+'</details>'+
+    r.questions.map(([q,a,b])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p>'+esc(b)+'</details>').join('')+
+    '<details><summary>查看依据和验证范围</summary>'+esc(r.scope)+r.evidence.map(a=>'<p>'+esc(a.join(' · '))+'</p>').join('')+'</details></div>'
+   if(el('u-ver'))el('u-ver').onchange=e=>open(i,+e.target.value)
+   const cases=version.cases
+   function scene(n){
+     const [,input,result,why,proof]=cases[n]
+     for(const [j,b] of [...el('u-switch').children].entries())b.setAttribute('aria-pressed',String(n===j))
+     el('u-scene').innerHTML='<div class="u-path">'+[['01　你做了什么',input],['02　系统怎么判断',why],['03　你会看到',result]].map(([a,b])=>'<div><small>'+a+'</small><strong>'+esc(b)+'</strong></div>').join('<span aria-hidden="true">→</span>')+'</div><div class="u-proof">依据　'+esc(proof)+'</div>'
+     el('u-pos').textContent=(n+1)+' / '+cases.length
+     el('u-next').onclick=()=>scene((n+1)%cases.length)
+     el('u-prev').onclick=()=>scene((n+cases.length-1)%cases.length)
+   }
+   cases.forEach(([label],j)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>scene(j);el('u-switch').append(b)})
+   scene(0)
+   target.scrollTop=0
+   window.scrollTo(0,0)
+ }
+ if(!host){const slot=document.createElement('div');slot.id='u-fallback';document.body.prepend(slot)}
+ list.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.name;b.onclick=()=>open(i);menu.append(b)})
+ mount()
+ window.mountLessons=mount
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.u-demo')&&!document.querySelector('.u-demo'))for(const b of menu.children)b.removeAttribute('aria-current')})
+ const requested=list.findIndex(t=>location.hash==='#lesson-'+t.key)
+ if(requested>=0)open(requested)
+})()
+</script>

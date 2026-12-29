@@ -12,7 +12,7 @@ import sys
 import tempfile
 import time
 
-BASE = Path.home() / ".local/share/everyday/knowledge"
+BASE = Path.home().resolve() / ".local/share/everyday/knowledge"
 TEMPLATE = Path(__file__).resolve().parents[1] / "references/center.html"
 TEXT = "module title summary expected change risk next version stage scope".split()
 TABLES = {"fields": 6, "questions": 3, "checks": 4, "evidence": 2}
@@ -127,6 +127,12 @@ def refresh(folder, new):
         r = validate(json.loads(guard(path).read_text("utf-8-sig")))
         if path.stem != r["id"]:
             raise ValueError("Record filename must match id")
+        rows[path.stem] = r
+    # Optional Page Design records share the schema but stay separate from releases.
+    for path in guard(folder / "design").glob("design-*.json"):
+        r = validate(json.loads(guard(path).read_text("utf-8-sig")))
+        if path.stem != r["id"] or path.stem in rows or r.get("client") != "page-design":
+            raise ValueError("Invalid design record")
         rows[path.stem] = r
     private = guard(folder / "center.local.html")
     template = (private if private.exists() else TEMPLATE).read_text("utf-8-sig")

@@ -30,10 +30,11 @@ for tool, entry in [(".claude","CLAUDE.md"),(".codex","AGENTS.md")]:
         before, tail = old.split(begin)
         block, after = tail.split(end)
         block = block.replace("给可复制的草案，请用户确认整版并停下","关键事实核实后才给待确认草案")
-        block = block.split("## 单一调度规则")[0].replace("Workflow 2.3","Workflow 3.8").replace("Workflow 3.0","Workflow 3.8").replace("Workflow 3.1","Workflow 3.8").replace("Workflow 3.2","Workflow 3.8").replace("Workflow 3.3","Workflow 3.8").replace("Workflow 3.4","Workflow 3.8").replace("Workflow 3.5","Workflow 3.8").replace("Workflow 3.6","Workflow 3.8").replace("Workflow 3.7","Workflow 3.8").replace("Done 2.0","Done 2.1").replace("Wish 2.1","Wish 3.0").replace("Wish 2.2","Wish 3.0")
+        block = block.split("## 单一调度规则")[0].replace("Workflow 2.3","Workflow 3.9").replace("Workflow 3.0","Workflow 3.9").replace("Workflow 3.1","Workflow 3.9").replace("Workflow 3.2","Workflow 3.9").replace("Workflow 3.3","Workflow 3.9").replace("Workflow 3.4","Workflow 3.9").replace("Workflow 3.5","Workflow 3.9").replace("Workflow 3.6","Workflow 3.9").replace("Workflow 3.7","Workflow 3.9").replace("Workflow 3.8","Workflow 3.9").replace("Done 2.0","Done 2.1").replace("Wish 2.1","Wish 3.0").replace("Wish 2.2","Wish 3.0")
     else:
         before, after = old+"\n", "\n"
-        block = f"\n# Everyday Workflow 3.8\n开发前读取 ~/{tool}/everyday/workflow.md、principles.md 和 risk-levels.md，页面另读 ui-design.md。初步想法读取 wish，完成后读取 done。\n"
+        block = f"\n# Everyday Workflow 3.9\n开发前读取 ~/{tool}/everyday/workflow.md、principles.md 和 risk-levels.md，页面另读 ui-design.md。初步想法读取 wish，完成后读取 done。\n"
+    block = block.replace("优先项目版本，否则读取", "除 Page Design 依下方分层规则外，优先项目版本，否则读取") if "除 Page Design 依下方" not in block else block
     changes[target] = (before+begin+block.rstrip()+"\n## 单一调度规则"+route+end+after).encode()
     for src in ref.glob("*.md"):
         changes[root/"everyday"/src.name] = src.read_bytes()
@@ -43,6 +44,9 @@ for name, src in layout("AGENTS.md").items():
         continue
     dest = home/name
     if "/skills/understand/" not in name and src.parent.name not in ("wish","done","bro","page-design","idea-to-spec","agents") and dest.parent.exists():
+        continue
+    # Preserve enhanced local preview validators used with extra audit tools.
+    if name.endswith("/page-design/check.py") and dest.is_file() and (dest.parent/"audit.mjs").is_file():
         continue
     changes[dest] = src.read_bytes()
 for tool in (".agents",".claude"):

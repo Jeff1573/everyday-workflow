@@ -1,4 +1,4 @@
-# Everyday Workflow 3.7
+# Everyday Workflow 3.8
 若本文件为 AGENTS.override.md，先读取同级 AGENTS.md 的团队要求。读取 .everyday/workflow.md 和 .everyday/project.md，按需读取同目录的原则、分级和界面规则。
 初步想法或完善需求优先读取 .agents/skills/wish/SKILL.md 并执行，复杂需求先按 Wish 3.0 做只读调研。先用一句话说清建议，按内容和显示能力选择一张关键示意图或短表；无法渲染就用短箭头或分行文字，简单问题不强行作图。核实关键事实后才请确认整版，不提前实施。明确任务直接分级。每次功能或修复完成并尝试验证后，最终答复前读取 .agents/skills/done/SKILL.md 按其汇报一次。
 Done 2.1 内含演示。默认只写「变化、怎么用、验证」三行，正文不超过 100 字，图片与链接另列。保留失败、风险与未测范围，尊重用户和项目的特定格式。界面改动用安全样例在真实运行页面走通关键操作，主动获取并附上结果截图；纯后端给脱敏实测输入输出。复用可信证据，无法截图说明原因及复验步骤，不伪造、不泄露敏感信息。
@@ -10,4 +10,5 @@ Done 2.1 内含演示。默认只写「变化、怎么用、验证」三行，�
 - Page Design 3.2 自动调度看操作结果。明确排查、对比或改造页面也触发。项目版主持时仍须补读全局 page-design/SKILL.md 的「两层设计规范与任务验收」「跨页面交互一致性」及项目根目录 .page-design.local.md（如有），按同一任务核对保存、恢复、上下游重复录入与 Excel 依赖，给证据矩阵。只读请求只在回答中展示，不写文件、不生成预览。明确要新增或改造界面、表格、表单、预览，或开发中发现新增可见操作路径时，即使没说设计也先读 page-design/SKILL.md 再写界面。项目同名版主持一次，旧版缺项补读本客户端全局版（Claude ~/.claude/skills/page-design，Codex ~/.agents/skills/page-design），不重复出稿。只提痛点由 Wish 先确认，纯咨询只读，纯后端跳过，纯文案间距只局部验证。已批准方案直接验收还原度。
 - 完整预览先核对用户任务、现状与同类产品依据，再独立演示；实际打开前后截图，按发现改进，同条件复验正常与失败恢复。交付前按技能检查证据，缺项标未验，禁止假报通过。预览停下等确认，不改正式页。确认设计不等于实施授权。
 - 跨模块设计由 architect 主持，按需参考 domain-modeling、codebase-design。明确授权后 implement 主持实施，tdd 辅助验证。to-tickets 仅按要求拆分。
-- 验证尝试后只用 done 收尾一次，demo 合并在内。仅用户明确要求 /bro、$bro 或说人话时用 bro 改写上一条，不再调用 done。session-distill、weekly-report 仅按需手动调用。
+- 功能收尾必须自动归档。每次完成功能（含独立小功能）或行为修复且尝试验证后，先实际读取 understand/SKILL.md 并执行其中的 center.py publish，再由 done 统一汇报一次并附本地产品知识中心链接，无需用户点名或另行提醒。Claude 读取 ~/.claude/skills/understand，Codex 读取 ~/.agents/skills/understand，项目同名优先。在允许本地写入时授权此步骤仅写入个人 ~/.local/share/everyday/knowledge/，多个会话独立提交并自动合并。只读问答、未实施、纯展示调整或禁止写入时不归档。无权限、执行失败如实说明，不冒报成功。
+- 归档步骤后只用 done 收尾一次，demo 合并在内。仅用户明确要求 /bro、$bro 或说人话时用 bro 改写上一条，不再调用 done。session-distill、weekly-report 仅按需手动调用。

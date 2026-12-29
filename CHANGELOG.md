@@ -1,3 +1,7 @@
+## 3.8.0 · 2026-12-29
+
+新增独立 Understand 1.0、自动功能交接、本地知识中心、跨会话并发汇总与两端安装支持。Done 仍只汇报一次。
+
 # 3.7.0
 
 Page Design 3.2: task-first reviews, source comparison and optional private project rules.

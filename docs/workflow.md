@@ -4,3 +4,7 @@
 2. [开发原则](../everyday-init/references/principles.md)贯穿始终。按[风险分级](../everyday-init/references/risk-levels.md)取最高级，范围扩大再判断。只增加已有批量弹窗的快捷键可以是 L2，首次允许一次修改多条记录至少 L3。
 3. [页面规则](../everyday-init/references/ui-design.md)独立判断是否预览。交付前完成团队规定的测试、审查和验收，在最终汇报前用 Done 2.1 补齐演示证据并只汇报一次。不会自行提交、发布或发送。
 4. [完整指南](../everyday-init/references/workflow.md)内的名称可代表说明章节，不能据此声称调用了独立技能。
+
+## 功能完成
+
+- 功能收尾必须自动归档。每次完成功能（含独立小功能）或行为修复且尝试验证后，先实际读取 understand/SKILL.md 并执行其中的 center.py publish，再由 done 统一汇报一次并附本地产品知识中心链接，无需用户点名或另行提醒。Claude 读取 ~/.claude/skills/understand，Codex 读取 ~/.agents/skills/understand，项目同名优先。在允许本地写入时授权此步骤仅写入个人 ~/.local/share/everyday/knowledge/，多个会话独立提交并自动合并。只读问答、未实施、纯展示调整或禁止写入时不归档。无权限、执行失败如实说明，不冒报成功。

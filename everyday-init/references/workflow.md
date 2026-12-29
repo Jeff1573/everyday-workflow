@@ -1,4 +1,4 @@
-# Everyday Workflow 3.7
+# Everyday Workflow 3.8
 以用户明确要求和已有项目规则为先。以下是可直接执行的协作指南，无需插件。各节名称仅作索引，按需执行对应段落，不依赖其他技能、外部模型或斜杠命令。
 默认中文，普通任务尽量在200字内说清结果。继续工作时看项目已有交接文档或 .everyday/STATUS.md，重要进展更新同一份，已有交接文件优先。不要擅自提交、发布、付费、删除重要数据或对外发送。只出方案、询问进度、检查项目均不修改文件。保存进度只写交接记录。说人话只简述上一条。没有工具权限时说明无法执行的步骤。
 
@@ -9,7 +9,8 @@
 - Page Design 3.2 自动调度看操作结果。明确排查、对比或改造页面也触发。项目版主持时仍须补读全局 page-design/SKILL.md 的「两层设计规范与任务验收」「跨页面交互一致性」及项目根目录 .page-design.local.md（如有），按同一任务核对保存、恢复、上下游重复录入与 Excel 依赖，给证据矩阵。只读请求只在回答中展示，不写文件、不生成预览。明确要新增或改造界面、表格、表单、预览，或开发中发现新增可见操作路径时，即使没说设计也先读 page-design/SKILL.md 再写界面。项目同名版主持一次，旧版缺项补读本客户端全局版（Claude ~/.claude/skills/page-design，Codex ~/.agents/skills/page-design），不重复出稿。只提痛点由 Wish 先确认，纯咨询只读，纯后端跳过，纯文案间距只局部验证。已批准方案直接验收还原度。
 - 完整预览先核对用户任务、现状与同类产品依据，再独立演示；实际打开前后截图，按发现改进，同条件复验正常与失败恢复。交付前按技能检查证据，缺项标未验，禁止假报通过。预览停下等确认，不改正式页。确认设计不等于实施授权。
 - 跨模块设计由 architect 主持，按需参考 domain-modeling、codebase-design。明确授权后 implement 主持实施，tdd 辅助验证。to-tickets 仅按要求拆分。
-- 验证尝试后只用 done 收尾一次，demo 合并在内。仅用户明确要求 /bro、$bro 或说人话时用 bro 改写上一条，不再调用 done。session-distill、weekly-report 仅按需手动调用。
+- 功能收尾必须自动归档。每次完成功能（含独立小功能）或行为修复且尝试验证后，先实际读取 understand/SKILL.md 并执行其中的 center.py publish，再由 done 统一汇报一次并附本地产品知识中心链接，无需用户点名或另行提醒。Claude 读取 ~/.claude/skills/understand，Codex 读取 ~/.agents/skills/understand，项目同名优先。在允许本地写入时授权此步骤仅写入个人 ~/.local/share/everyday/knowledge/，多个会话独立提交并自动合并。只读问答、未实施、纯展示调整或禁止写入时不归档。无权限、执行失败如实说明，不冒报成功。
+- 归档步骤后只用 done 收尾一次，demo 合并在内。仅用户明确要求 /bro、$bro 或说人话时用 bro 改写上一条，不再调用 done。session-distill、weekly-report 仅按需手动调用。
 
 ## wish · 先讲清，再确认
 

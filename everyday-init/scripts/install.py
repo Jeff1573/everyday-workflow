@@ -1,4 +1,4 @@
-"""Everyday 3.7 local installer. Python 3.10+, no network or external packages."""
+"""Everyday 3.8 local installer. Python 3.10+, no network or external packages."""
 import argparse
 import hashlib
 import json
@@ -38,6 +38,9 @@ def layout(entry):
             for f in (["SKILL.md"] if skill not in ("wish", "done") else
                       ["SKILL.md", "agents/openai.yaml"]):
                 result[f"{tool}/skills/{skill}/{f}"] = SOURCE / skill / f
+        for f in ("SKILL.md", "agents/openai.yaml", "scripts/center.py",
+                  "references/record.md", "references/center.html"):
+            result[f"{tool}/skills/understand/{f}"] = SOURCE / "understand" / f
         result[f"{tool}/skills/page-design/check.py"] = SOURCE / "page-design/check.py"
         result[f"{tool}/skills/page-design/cross.py"] = SOURCE / "page-design/cross.py"
     return result
